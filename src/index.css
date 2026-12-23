@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "@fontsource/jersey-10/latin-400.css";
+
+/* Phones held sideways. */
+@custom-variant short (@media (max-height: 480px));
+
+@theme {
+  --font-pixel: "Jersey 10", "Courier New", monospace;
+  --color-ink: #12201c;
+  --color-panel: #1c332c;
+  --color-raise: #2a4a40;
+  --color-bone: #f6f1dd;
+  --color-sage: #b4c9ba;
+  --color-gold: #f2b632;
+  --color-coral: #e8472f;
+  --color-teal: #35c2a8;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-pixel);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas {
+  image-rendering: pixelated;
+}
+
+.game-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Notched pixel corners: four hard shadows, no radius. */
+.px-box {
+  margin: 4px;
+  box-shadow:
+    0 -4px 0 0 var(--edge, var(--color-ink)),
+    0 4px 0 0 var(--edge, var(--color-ink)),
+    -4px 0 0 0 var(--edge, var(--color-ink)),
+    4px 0 0 0 var(--edge, var(--color-ink));
+}
+
+.px-btn {
+  cursor: pointer;
+  position: relative;
+}
+.px-btn:active {
+  transform: translateY(2px);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 6px;
+}
+
+.hud-text {
+  text-shadow:
+    2px 0 0 var(--color-ink),
+    -2px 0 0 var(--color-ink),
+    0 2px 0 var(--color-ink),
+    0 -2px 0 var(--color-ink),
+    2px 2px 0 var(--color-ink),
+    -2px 2px 0 var(--color-ink);
+}
+
+@keyframes drop-in {
+  from {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+.drop-in {
+  animation: drop-in 0.24s steps(4, end);
+}
+@keyframes banner {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  12%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.level-banner {
+  animation: banner 2.2s steps(12, end) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-in {
+    animation: none;
+  }
+}
